@@ -1,279 +1,402 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Roboto+Slab:wght@100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Tenor+Sans&display=swap');
-@import url('https://fonts.cdnfonts.com/css/twentieth-century-for-kenmore');
-:root{
-    --heading-font:"Tenor Sans", serif;
-    --font-family:'Twentieth Century for Kenmore', sans-serif;
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Roboto+Slab:wght@100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&family=Tenor+Sans&display=swap");
+@import url("https://fonts.cdnfonts.com/css/twentieth-century-for-kenmore");
+
+:root {
+  --heading-font: "Tenor Sans", serif;
+  --font-family: "Twentieth Century for Kenmore", sans-serif;
 }
-body{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-nav{
-    width: 100%;
-    height: 13vh;
+
+body {
+  font-family: var(--font-family);
+}
+
+/* Navigation */
+nav {
+  width: 100%;
+  height: auto;
+  min-height: 13vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  z-index: 1000;
+  top: 0;
+  background: white;
+  padding: 0 4%;
+}
+
+nav .logo {
+  width: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+nav .menu {
+  display: flex;
+  align-items: center;
+}
+
+nav .menu ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  display: inline-block;
+  font-size: 1.1rem;
+  padding: 0.5rem 0;
+  margin: 0 1rem;
+}
+
+.menu a {
+  text-decoration: none;
+  color: rgba(0, 0, 0, 0.795);
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  transition: border-bottom 0.3s ease;
+}
+
+.menu li:hover {
+  border-bottom: 2px solid black;
+}
+
+.menu li span {
+  font-size: 0.7rem;
+  display: block;
+}
+
+nav .icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icons i {
+  font-size: 1.4rem;
+  margin-left: 1.5rem;
+  color: rgba(0, 0, 0, 0.795);
+  cursor: pointer;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: black;
+  transition: all 0.3s ease;
+}
+
+/* Main Hero Section */
+.main {
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f2f2f2;
+  position: relative;
+  overflow: hidden;
+}
+
+.main img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.main .text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 80%;
+  max-width: 800px;
+  color: white;
+  bottom: 5%;
+}
+
+.text h1 {
+  font-family: var(--heading-font);
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.text p {
+  font-family: var(--font-family);
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+.text a {
+  color: white;
+  font-size: 1.1rem;
+  margin: 0 15px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid white;
+  padding: 10px 20px;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+  display: inline-block;
+}
+
+.text a:hover {
+  background: white;
+  color: black;
+}
+
+/* On Sale Section */
+.on-sale {
+  width: 100%;
+  padding: 4rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.on-sale h1 {
+  font-family: var(--heading-font);
+  font-size: 1.5rem;
+  color: black;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: lighter;
+  margin-bottom: 1rem;
+}
+
+.on-sale > a {
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  color: black;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid black;
+}
+
+.on-sale .card-hoalder {
+  width: 92%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Cards */
+.card-hoalder > div {
+  width: 18%;
+  min-width: 250px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-hoalder .image {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-hoalder .image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-hoalder h3 {
+  position: absolute;
+  font-family: var(--heading-font);
+  font-size: 0.8rem;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+  background: #000;
+  width: 60px;
+  padding: 5px 0;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.card-hoalder .btn {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 3;
+}
+
+.card-hoalder .image:hover .btn {
+  opacity: 1;
+}
+
+.card-hoalder .btn a {
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  width: 80%;
+  text-align: center;
+  background: #000;
+  padding: 10px 0;
+  margin-bottom: 10px;
+  transition: background 0.3s ease;
+}
+
+.card-hoalder .btn a:hover {
+  background: #333;
+}
+
+.card-hoalder .price {
+  font-family: var(--font-family);
+  text-align: center;
+  padding: 15px 0;
+}
+
+.card-hoalder .price h1 {
+  font-family: var(--heading-font);
+  font-size: 1.1rem;
+  color: black;
+  font-weight: lighter;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.card-hoalder p {
+  font-family: var(--font-family);
+  font-size: 1rem;
+  color: rgba(0, 0, 0, 0.795);
+}
+
+.card-hoalder span {
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.4);
+  text-decoration: line-through;
+  margin-left: 10px;
+}
+
+/* Tablet Responsiveness */
+@media (max-width: 1024px) {
+  .card-hoalder > div {
+    width: 45%;
+  }
+  .text h1 {
+    font-size: 3rem;
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hamburger {
     display: flex;
-    align-items: center;
-    position: sticky;
-    z-index:1000;
-    top: 0;
+  }
+
+  .menu {
+    position: absolute;
+    top: 13vh;
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - 13vh);
     background: white;
+    transition: left 0.3s ease;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 2rem;
+    z-index: 999;
+  }
 
-}
-nav .logo{
-    position: absolute;
-    width: 6%;
-    height: 100%;
-    margin-left: 4%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.logo img{
+  .menu ul {
+    flex-direction: column;
     width: 100%;
-    height: auto;
-}
-nav .menu{
-    position: absolute;
-    width: 75%;
-    height: 100%;
-    margin-left: 11%;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-}
+  }
 
-nav .menu ul{
-    list-style: none;
-    display: flex;
-    justify-content:center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-}
-.menu li{
-    display: inline-block;
-    font-size: 1.2rem;
-    padding: .2rem;
-    margin-right: 1.2rem;
-    
-}
-.menu a{
-    text-decoration: none;
-    color: rgba(0, 0, 0, 0.795);
-    font-family:var(--heading-font);
-    text-transform: uppercase;
-}
-
-.menu li:nth-child(8){
-    width: 170px;
-}
-.menu li span{
-    font-size: .8rem;
-}
-.menu li:hover{
-    border-bottom: 2px solid black;
-    transition: all 1s ;
-}
-nav .icons{
-    position: absolute;
-    width: 13%;
-    height: 100%;
-    margin-left: 86%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.icons i{
-    font-size: 1.5rem;
-    margin-right: 1rem;
-    color: rgba(0, 0, 0, 0.795);
-}
-.main{
-    width: 100%;
-    height: 85vh;
-    display: flex;
-    justify-content: center;
-    background-color: #f2f2f2;
-    position: relative;
-}
-.main img{
-    position: absolute;
-    width: 100%;
-    height: 100%;
-}
-.main .text{
-    position: absolute;
-    z-index: 1;
-    bottom: 15%;
-    width: 50%;
-}
-.text h1{
-    font-family: var(--heading-font);
-    font-size: 4rem;
-    color: white;
+  .menu li {
+    margin: 1.5rem 0;
     text-align: center;
-    margin-bottom: 2rem;
-    text-transform: uppercase;
-}
-.text p{
-    font-family: var(--font-family);
-    font-size: 1.8rem;
-    color:white;
-    text-align: center;
-    margin-bottom: 2rem;
-    line-height: 1.6;
-}
-.text a{
-    color: white;
-    font-size: 1.1rem;
-    margin-left: 22%;
-    text-transform: uppercase;
-}
-
-.on-sale{
     width: 100%;
-    height: 100vh;
-    position: relative;
-    display: flex;
-    justify-content: space-around;
-    align-items: start;
+  }
 
+  .menu li {
+    margin-right: 0;
+  }
 
-}
-.on-sale h1{
-    position:absolute;
-    font-family: var(--heading-font);
-    font-size: 1rem;
-    color: black;
-    text-align: center;
-    text-transform: uppercase;
-    margin-top: 2%;
-    font-weight: lighter;
-}
-.on-sale a{
-    position: absolute;
-    font-family: var(--font-family);
-    font-size: .9rem;
-    color: black;
-    text-align: center;
-    text-transform: uppercase;
-    margin-top: 4%;
-    font-weight: lighter;
-}
-.on-sale .card-hoalder{
-    width: 92%;
-    height: 85%;
-    margin-top: 10%;
-    display: flex;
-    justify-content: space-around;
-}
-.card-hoalder .card1{
-    width: 18%;
-    height: 89%;
-    position: relative;
-}
-.card-hoalder .image{
-    width: 100%;
-    height: 65%;
-}
-.card-hoalder h3{
-    position: absolute;
-    font-family: var(--heading-font);
-    font-size:.9rem;
-    color: white;
-    text-align: center;
-    text-transform: uppercase;
-    background: #000;
-    width: 20%;
-    top: 0;
-    right: 0;
-}
-.card-hoalder .btn{
-    position: absolute;
-    width: 100%;
-    height: 65%;
-    left: 0%;
-    bottom: 35%;
-    font-size: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: end;
+  .menu-toggle:checked ~ .menu {
+    left: 0;
+  }
+
+  .menu-toggle:checked ~ .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+
+  .menu-toggle:checked ~ .hamburger span:nth-child(2) {
     opacity: 0;
-    transition: all 1s;
-}
-.card-hoalder .btn:hover{
+  }
 
-    opacity: 1;
-}
-.card-hoalder a{
-    color: white;
-    text-decoration: none;
-    font-size: 1rem;
+  .menu-toggle:checked ~ .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -6px);
+  }
+
+  .text h1 {
+    font-size: 2.2rem;
+  }
+
+  .text p {
+    font-size: 1.1rem;
+  }
+
+  .text a {
+    margin: 5px;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+  }
+
+  .card-hoalder > div {
     width: 90%;
-    height:7%;
-    background: #000;
-    padding-top: 10px;
-    margin-bottom: 3%;
-    transition: all 1s ;
-}
-.card-hoalder img{
-    width: 100%;
-    height: 100%;
-}
-.card-hoalder .card2{
-    width: 18%;
-    height: 89%;
-    position: relative;
-}
-.card-hoalder .card3{
-    width: 18%;
-    height: 89%;
-    position: relative;
-}
-.card-hoalder .card4{
-    width: 18%;
-    height: 89%;
-    position: relative;
-}
-.card-hoalder .card5{
-    width: 18%;
-    height: 89%;
-    position: relative;
-}
-.card-hoalder h1{
-    font-family: var(--heading-font);
-    font-size: 1.2rem;
-    color: black;
-    font-weight: lighter;
-    text-align: center;
-    text-transform: uppercase;
-    width: 100%;
-    margin-top: -1px;
-}
-.card-hoalder .price{
-    font-family: var(--font-family);
-    font-size: 1.1rem;
-    color: black;
-    width: 100%;
-    height: 15%;
-    margin-top: 10px;
-    border: 1px solid transparent;
-}
-.card-hoalder p{
-    font-family: var(--font-family);
-    font-size:1.1rem;
-    color: rgba(0, 0, 0, 0.795);
-    width:100%;
-    text-decoration:none;
-    margin-top: 17%;
-    text-align: center;
-}
-.card-hoalder span{
-    font-size: 1.1rem;
-    color:rgba(0, 0, 0, 0.795);
-    text-decoration:line-through;
-    margin-left: 25%;
-    margin-bottom: 10%;
+  }
+
+  .on-sale {
+    padding: 2rem 0;
+  }
 }
