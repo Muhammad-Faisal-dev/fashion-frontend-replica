@@ -4,6 +4,21 @@
 :root {
   --heading-font: "Tenor Sans", serif;
   --font-family: "Twentieth Century for Kenmore", sans-serif;
+  --bg-color: white;
+  --text-color: black;
+  --nav-bg: white;
+  --hamburger-color: black;
+  --accent-color: rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #121212;
+    --text-color: #f5f5f5;
+    --nav-bg: #1a1a1a;
+    --hamburger-color: #ffffff;
+    --accent-color: rgba(255, 255, 255, 0.8);
+  }
 }
 
 * {
@@ -14,6 +29,10 @@
 
 body {
   font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden; /* Fix for horizontal scroll */
+  width: 100%;
 }
 
 /* Navigation */
@@ -27,7 +46,7 @@ nav {
   position: sticky;
   z-index: 1000;
   top: 0;
-  background: white;
+  background: var(--nav-bg);
   padding: 0 4%;
 }
 
@@ -66,14 +85,14 @@ nav .menu ul {
 
 .menu a {
   text-decoration: none;
-  color: rgba(0, 0, 0, 0.795);
+  color: var(--accent-color);
   font-family: var(--heading-font);
   text-transform: uppercase;
   transition: border-bottom 0.3s ease;
 }
 
 .menu li:hover {
-  border-bottom: 2px solid black;
+  border-bottom: 2px solid var(--text-color);
 }
 
 .menu li span {
@@ -90,7 +109,7 @@ nav .icons {
 .icons i {
   font-size: 1.4rem;
   margin-left: 1.5rem;
-  color: rgba(0, 0, 0, 0.795);
+  color: var(--accent-color);
   cursor: pointer;
 }
 
@@ -111,7 +130,7 @@ nav .icons {
   display: block;
   width: 25px;
   height: 3px;
-  background: black;
+  background: var(--hamburger-color);
   transition: all 0.3s ease;
 }
 
@@ -192,7 +211,7 @@ nav .icons {
 .on-sale h1 {
   font-family: var(--heading-font);
   font-size: 1.5rem;
-  color: black;
+  color: var(--text-color);
   text-align: center;
   text-transform: uppercase;
   font-weight: lighter;
@@ -202,12 +221,12 @@ nav .icons {
 .on-sale > a {
   font-family: var(--font-family);
   font-size: 0.9rem;
-  color: black;
+  color: var(--text-color);
   text-align: center;
   text-transform: uppercase;
   text-decoration: none;
   margin-bottom: 3rem;
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid var(--text-color);
 }
 
 .on-sale .card-hoalder {
@@ -298,7 +317,7 @@ nav .icons {
 .card-hoalder .price h1 {
   font-family: var(--heading-font);
   font-size: 1.1rem;
-  color: black;
+  color: var(--text-color);
   font-weight: lighter;
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -307,12 +326,12 @@ nav .icons {
 .card-hoalder p {
   font-family: var(--font-family);
   font-size: 1rem;
-  color: rgba(0, 0, 0, 0.795);
+  color: var(--accent-color);
 }
 
 .card-hoalder span {
   font-size: 0.9rem;
-  color: rgba(0, 0, 0, 0.4);
+  color: rgba(128, 128, 128, 0.6);
   text-decoration: line-through;
   margin-left: 10px;
 }
@@ -339,7 +358,7 @@ nav .icons {
     left: -100%;
     width: 100%;
     height: calc(100vh - 13vh);
-    background: white;
+    background: var(--nav-bg);
     transition: left 0.3s ease;
     flex-direction: column;
     justify-content: flex-start;
